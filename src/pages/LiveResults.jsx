@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../services/api';
 
-// Reusing the 36 states for the dropdown
 const nigerianStates = [
   { id: 1, name: "Abia" }, { id: 2, name: "Adamawa" }, { id: 3, name: "Akwa Ibom" },
   { id: 4, name: "Anambra" }, { id: 5, name: "Bauchi" }, { id: 6, name: "Bayelsa" },
@@ -37,7 +36,7 @@ const LiveResults = () => {
     };
     fetchPresidential();
     
-    // Refresh results every 10 seconds for that "Live" feel
+    // Refresh results every 10 seconds.
     const interval = setInterval(fetchPresidential, 10000);
     return () => clearInterval(interval);
   }, []);
@@ -70,7 +69,7 @@ const LiveResults = () => {
         <p style={{ margin: '0', fontSize: '14px', color: '#ccc' }}>Real-time tally for the 2027 Nigerian Elections</p>
       </div>
 
-      {/* --- PRESIDENTIAL RESULTS --- */}
+      {/* PRESIDENTIAL RESULTS */}
       <h3 style={{ borderBottom: '2px solid #008751', paddingBottom: '10px' }}>Presidential Race (Nationwide)</h3>
       <div style={{ display: 'grid', gap: '15px', marginBottom: '40px' }}>
         {presidentialResults.map((candidate, index) => (
@@ -80,7 +79,7 @@ const LiveResults = () => {
               #{index + 1}
             </div>
 
-            {/* NEW: Presidential Candidate Image Avatar */}
+            {/* Presidential Candidate Image Avatar */}
             <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', marginRight: '20px', border: index === 0 ? '3px solid #008751' : '2px solid #ddd' }}>
               {candidate.imageUrl ? (
                 <img src={candidate.imageUrl} alt={candidate.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -100,7 +99,7 @@ const LiveResults = () => {
         ))}
       </div>
 
-      {/* --- GUBERNATORIAL RESULTS --- */}
+      {/* GUBERNATORIAL RESULTS  */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #008751', paddingBottom: '10px', marginBottom: '20px' }}>
         <h3 style={{ margin: 0 }}>Gubernatorial Races</h3>
         <select 
@@ -128,7 +127,7 @@ const LiveResults = () => {
                 #{index + 1}
               </div>
 
-              {/* NEW: Gubernatorial Candidate Image Avatar */}
+              {/* Gubernatorial Candidate Image Avatar */}
               <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', marginRight: '20px', border: index === 0 ? '3px solid #008751' : '2px solid #ddd' }}>
                 {candidate.imageUrl ? (
                   <img src={candidate.imageUrl} alt={candidate.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
